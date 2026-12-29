@@ -144,7 +144,9 @@ table.lx{min-width:1180px;width:max-content}table.lx td,table.lx th{font-size:11
 table.lx tr td:nth-child(n+3):nth-child(odd){border-left:1px solid var(--line)}table.lx th[colspan]{border-left:1px solid var(--line)}table.lx tr:nth-child(2) th:nth-child(odd){border-left:1px solid var(--line)}
 .ttd.t5{flex-wrap:wrap;gap:6px 0}.ttd.t5 .tt0{flex:0 0 100%;text-align:right;margin-bottom:6px}.ttd.t5>div:not(.tt0){flex:1 1 18%}
 @media print{.w{max-width:none!important;margin:0!important;padding:25mm 11mm 11mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}table.lx{min-width:0!important;width:100%!important}table.lx td,table.lx th{font-size:7px!important;padding:2px 2.5px!important}table.lx td.nm+td.nm{min-width:0!important}.ttd.t5{margin-top:14px;font-size:10px}}
-.pbar{display:flex;gap:6px;margin:10px 0 0}.pbar .chip{font-family:inherit}.phead{display:none}
+.pbar{display:flex;gap:6px;margin:10px 0 0}.pbar .chip{font-family:inherit}
+.cbar{padding:6px 4px 0}.cbar button{display:block;width:100%;padding:10px;border:0;border-radius:10px;background:var(--ac);color:var(--acf,#fff);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#tb .cbar~.lmenu.dd{max-height:min(calc(100dvh - var(--hh,71px) - 140px),520px)}.phead{display:none}
 @media print{body.p1 .pkg{display:none!important}body.p1 .win.sel1{display:block!important}
 body.p2 .mchips .chip:not(.on),body.p2 .tg .chip:not(.on){display:none!important}body.p2 .pn,body.p2 .df{display:block!important}}
 .dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.rk td.tj,.rk th.tj{font-weight:700;border-left:1px solid var(--line)}.rk .tt td{font-weight:800;border-top:2px solid var(--line)}
@@ -608,7 +610,8 @@ return`<div class="ab">${B.map(b=>`<button class="fb ${mV===b[0]?'on':''}" data-
 function ddHTML(){const G=ddOpen==='rekap'?HGRP:ddOpen==='lap'?LMN:ddOpen==='home'?IGRP:null;if(!G)return'';const cur=ddOpen==='rekap'?homeV:ddOpen==='home'?mH:lapV;
 return`<div class="lmenu dd" role="menu">${G.map(g=>`<div class="lg1">${g[0]}</div>${g[1].map((v,n)=>`<button class="mi ${v[0]===cur?'on':''}" data-dd="${ddOpen}|${v[0]}" role="menuitem"><span class="no">${n+1}.</span><span>${v[1]}</span></button>`).join('')}`).join('')}</div>`}
 function admBar(){const B=[['m','Anggota','Tampilan Per Anggota'],['rekap','Rekap Keuangan','Rekap Keuangan'],['lap','Laporan Keuangan','Neraca dan Rugi-Laba'],['rw','Riwayat Update','Riwayat update data']];
-return`<div class="ab">${B.map(b=>`<button class="fb ${view===b[0]?'on':''}" data-a="${b[0]}" aria-pressed="${view===b[0]}"${b[0]==='rekap'||b[0]==='lap'?` aria-haspopup="menu" aria-expanded="${ddOpen===b[0]}"`:''} title="${b[2]}">${b[1]}</button>`).join('')}</div>${ddHTML()}`}
+const cl=view==='lap'&&LAPD?'<div class="noprint cbar"><button type="button" id="cl">\u{1F5A8} Cetak Laporan</button></div>':'';
+return`${cl}<div class="ab">${B.map(b=>`<button class="fb ${view===b[0]?'on':''}" data-a="${b[0]}" aria-pressed="${view===b[0]}"${b[0]==='rekap'||b[0]==='lap'?` aria-haspopup="menu" aria-expanded="${ddOpen===b[0]}"`:''} title="${b[2]}">${b[1]}</button>`).join('')}</div>${ddHTML()}`}
 function tog(v){const was=view;window.scrollTo(0,0);
 if(v==='rekap'||v===view){if(was==='rekap')return;view='rekap';homeV='';D=null;anim='up';draw();return}
 anim=was==='rekap'?'down':'swap';
@@ -751,7 +754,7 @@ const W={nl:win('Neraca Lajur',`Per akhir ${bln} ${P.tahun}`,nlt),nx:nxw,kp:win(
 const MN=LMN;
 const cur=(MN.flatMap(g=>g[1]).find(v=>v[0]===lapV)||[])[1];
 const kosong=lapV?'':`<div class="note noprint">Belum ada laporan yang ditampilkan. Tekan tombol <b>Laporan Keuangan</b> di atas, lalu pilih laporan dari menunya.</div>`;
-return hid(win('Laporan Keuangan',`${L.length} anggota terbaca · Tahun ${P.tahun}`,'',{head:`<div class="chips noprint">${BL.slice(0,last+1).map((m,i)=>`<button class="chip ${i===lapM?'on':''}" data-lm="${i}">${m.slice(0,3)}</button>`).join('')}</div><div class="lbar noprint">${cur?`<span class="chip on">${esc(cur)}</span>`:''}${cur?'<button class="chip" id="pr1">Cetak laporan ini</button>':''}<button class="chip" id="pr">Cetak paket laporan (RAT) / simpan PDF</button></div>${kosong}${warn}`}))
+return hid(win('Laporan Keuangan',`${L.length} anggota terbaca · Tahun ${P.tahun}`,'',{head:`<div class="chips noprint">${BL.slice(0,last+1).map((m,i)=>`<button class="chip ${i===lapM?'on':''}" data-lm="${i}">${m.slice(0,3)}</button>`).join('')}</div><div class="lbar noprint">${cur?`<span class="chip on">${esc(cur)}</span>`:''}<button class="chip" id="pr">Cetak paket laporan (RAT) / simpan PDF</button></div>${kosong}${warn}`}))
 +(lapV&&W[lapV]?hid(W[lapV]).replace('<section class="win noprint"','<section class="win noprint sel1"'):'')
 +`<div class="pkg">${cover}${wRL}${wNR(np)}${wAK(np)}${wEK}${wSH}${rb?rbw+rbw2:''}${NX?np(nxw):''}</div>`}
 let RWYD=null;
@@ -866,7 +869,8 @@ if(t.id==='cp'){copyKeu(t);return}if(t.id==='pr'){window.print();return}if(t.id=
 const d=t.dataset;if(d.a!==undefined){tog(d.a);return}
 if(d.km){keuM=+d.km}else if(d.lm){lapM=+d.lm}else if(d.js!==undefined){jsS=d.js;rst=['js']}else if(d.st){srt=d.st;rst=['pj']}else if(d.i!==undefined){sel=+d.i}
 draw()});
-$('#tb').addEventListener('click',e=>{const dd=e.target.closest('[data-dd]');
+$('#tb').addEventListener('click',e=>{if(e.target.closest('#cl')){ddOpen='';draw();if(lapV)printAs(1);else window.print();return}
+const dd=e.target.closest('[data-dd]');
 if(dd){const q=dd.dataset.dd.split('|');if(q[0]==='home'){mH=q[1];mV='h'}else if(q[0]==='rekap')homeV=q[1];else lapV=q[1];ddOpen='';window.scrollTo(0,0);draw();return}
 const mb=e.target.closest('[data-m]');
 if(mb){const v=mb.dataset.m;window.scrollTo(0,0);if(v==='h'){if(mV==='h')ddOpen=ddOpen==='home'?'':'home';else{mV='h';mH='beranda';ddOpen='home'}}else{mV='s';ddOpen=''}draw();return}
