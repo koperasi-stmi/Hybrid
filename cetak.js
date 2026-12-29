@@ -94,6 +94,7 @@
     d.setFont("helvetica", "normal"); d.setFontSize(8); d.setTextColor(90); d.setDrawColor(...NAVY); d.setLineWidth(.3); d.line(12, h - 11, w - 12, h - 11);
     d.text(hal[0] + " Koperasi Guru dan Karyawan SMK Islam 1 Blitar Tahun " + th, 12, h - 7);
     d.text("Halaman " + hal[1], w - 12, h - 7, {align: "right"});
+    if (!TAHUN_LIST.tahun[THN].kunci) d.text("Belum disahkan RAT", w / 2, h - 3, {align: "center"});
     d.setTextColor(0); d.setDrawColor(0);
   }
   function tandaTangan(d, y, D) {
@@ -167,7 +168,26 @@ function nlajur(c, g, S, u, bn, y) {
   }
 
   /* ---- 1. Rencana pengeluaran ---- */
+  /* Tahun selain 2026: rincian pengeluaran dibaca dari Excel tahun itu */
+  function rencanaExcel(D, a) {
+    const rb = LAPD.rapb;
+    if (!rb) throw new Error("Data RAPB tahun ini belum ada. Jalankan tambah_laporan.py dengan Excel tahun tersebut.");
+    const G = a !== "rr" ? rb.rinci : rb.riil_rinci || rb.rinci.map(g => ({no: g.no, nama: g.nama, items: [], tot: rb.riil[g.no] || 0}));
+    const rows = []; let total = 0;
+    G.forEach(g => {
+      total += g.tot;
+      const satu = !g.items.length || (g.items.length === 1 && g.items[0][0] === g.nama);
+      if (satu) { const [, s, h] = g.items[0] || []; rows.push(B([g.no, g.nama, s == null ? "" : num(s), h == null ? "" : num(h), "", num(g.tot)], {g: 1})); return; }
+      rows.push(B([g.no, {content: g.nama, colSpan: 3}, "", ""], {g: 1}));
+      g.items.forEach(([t, s, h, j]) => rows.push(["", t, s == null ? "" : num(s), h == null ? "" : num(h), num(j), ""]));
+      rows.push(["", "", "", "", "", num(g.tot)]);
+    });
+    rows.push(B([{content: "JUMLAH", colSpan: 5, styles: {halign: "center"}}, num(total)], {g: 1}));
+    return {rows, total};
+  }
+
   function rencanaPeng(D, a = "rp") {
+    if (D.y !== 2026) return rencanaExcel(D, a);
     const riil = a === "rr", v = {}; Object.keys(D.v).forEach(x => { if (x.startsWith(a + ".")) v["rp." + x.slice(3)] = D.v[x]; });
     const rows = [], p = v["rp.peserta"]; let total = 0, sub = 0;
     const grup = (no, t) => { rows.push(B([no, {content: t, colSpan: 3}, "", ""], {g: 1})); sub = 0; };

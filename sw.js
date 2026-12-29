@@ -1,4 +1,4 @@
-const C='koperasi-v36',F=['./','index.html','data.js','info.js','cetak.js','logo-kop.png','manifest.json','icon-192.png','icon-512.png','logo-koperasi.png'];
+const C='koperasi-v37',F=['./','index.html','data.js','tahun.js','pilih-tahun.js','info.js','cetak.js','logo-kop.png','manifest.json','icon-192.png','icon-512.png','logo-koperasi.png'];
 const ok=r=>r&&(r.ok||r.type==='opaque');
 const tell=async m=>{for(const c of await self.clients.matchAll())c.postMessage(m)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
@@ -21,4 +21,4 @@ function cepat(e,req){
 }
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;
  const u=new URL(q.url);if(u.protocol!=='https:'&&u.protocol!=='http:')return;
- e.respondWith(u.origin===location.origin&&/\/(data|info)\.js$/.test(u.pathname)?dataDulu(e,q):cepat(e,q))});
+ e.respondWith(u.origin===location.origin&&/\/(data(-\d{4})?|info|tahun)\.js$/.test(u.pathname)?dataDulu(e,q):cepat(e,q))});

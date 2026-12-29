@@ -122,3 +122,15 @@ Seluruh isinya ada di file **`info.js`** (dibaca langsung, tanpa enkripsi dan ta
 3. Upload `info.js` (dan PDF-nya) ke GitHub. `data.js` tidak perlu diubah.
 
 Catatan: `info.js` dan file di folder `dokumen/` bisa dibuka siapa pun yang mengetahui alamat aplikasinya. Jangan unggah dokumen atau data yang bersifat rahasia. Aturan simpanan (pokok Rp100.000, wajib Rp25.000 per bulan, saham Rp15.000) dan persentase SHU 2026 sudah diisi dari Excel 2026; periksa lagi sebelum dipakai, dan ubah di `info.js` bila ada keputusan RAT baru.
+
+
+## Tahun buku
+
+`data.js` = tahun berjalan. Tahun lama: `data-2026.js`, `data-2027.js`, dst. Daftarnya di `tahun.js`.
+
+- Mulai tahun baru: siapkan file data tahun baru (mis. `data_2027.js`), lalu `python3 tahun.py baru 2027 data_2027.js`, lalu jalankan `tambah_admin.py` dengan kata sandi admin yang sama.
+- Koreksi tahun lama yang belum final: `python3 tambah_admin.py pin.csv --html data-2026.js`, lalu `python3 tambah_laporan.py 2026.xlsm --data data-2026.js`.
+- Setelah RAT: `python3 tahun.py kunci 2026` (membuka lagi: `python3 tahun.py buka 2026`).
+- `ganti_pin.py` mengganti PIN di semua tahun sekaligus.
+
+Setelah menjalankan perintah di atas, upload `tahun.js` dan file `data*.js` yang berubah.

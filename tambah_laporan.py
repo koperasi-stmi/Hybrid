@@ -26,6 +26,7 @@ RIWAYAT UPDATE:
 import argparse, base64, getpass, hashlib, json, os, re, shutil, sys, zipfile
 from datetime import datetime, timedelta, timezone
 from openpyxl import load_workbook
+import tahun
 
 ITER = 200000
 b64e = lambda b: base64.b64encode(b).decode()
@@ -123,6 +124,7 @@ def build_lap(path):
                    "tak26p": num(rr, "E15"), "beban26p": num(rr, "E16"), "pajak26p": num(rr, "E19")},
             "rinci": g27,
             "riil": {str(x["no"]): x["tot"] for x in g26},
+            "riil_rinci": g26,
             "tot27": num(wb["Ren. Peng"], "F43"), "totriil": num(wb["Riil Peng"], "F43"),
         }
     if "Pemb. SHU" in wb.sheetnames:
@@ -403,7 +405,11 @@ def main():
     ap.add_argument("--json", help="hanya tulis JSON hasil ekstraksi ke file ini (tanpa enkripsi), untuk dicek")
     a = ap.parse_args()
 
+    tahun.cek_kunci(a.data)
     P = build_lap(a.xlsm)
+    t_file = tahun.info(a.data)[0]
+    if t_file and int(P["tahun"]) != t_file:
+        sys.exit(f"Excel tahun {P['tahun']} tidak cocok: {a.data} berisi tahun {t_file}.")
     kas_path = a.kas or os.path.join(os.path.dirname(os.path.abspath(a.data)), "rekonsiliasi_kas.txt")
     if os.path.exists(kas_path):
         rk, pesan = read_rekon(kas_path)

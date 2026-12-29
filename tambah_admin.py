@@ -20,6 +20,7 @@ Skrip aman dijalankan ulang (mis. setelah data bulan baru dibuat).
 JANGAN upload pin.csv ke GitHub.
 """
 import argparse, base64, csv, getpass, hashlib, json, os, re, shutil, sys
+import tahun
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ITER = 200000
@@ -43,6 +44,7 @@ def main():
     ap.add_argument("--admin-pass", help="kata sandi admin (kalau kosong, akan ditanya)")
     a = ap.parse_args()
 
+    tahun.cek_kunci(a.html)
     pw = a.admin_pass
     if not pw:
         pw = getpass.getpass("Kata sandi admin baru: ")

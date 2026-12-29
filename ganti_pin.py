@@ -23,6 +23,7 @@ Anggota yang tidak ada di pin_baru.csv tidak diubah (PIN lamanya tetap berlaku).
 JANGAN upload pin_baru.csv ke GitHub.
 """
 import argparse, base64, csv, getpass, hashlib, json, os, re, shutil, sys
+import tahun
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ITER = 200000
@@ -57,11 +58,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pins", help="file CSV PIN baru: no_anggota,...,PIN")
     ap.add_argument("--pin-lama", help="file CSV PIN lama (opsional, untuk anggota tanpa salinan admin)")
-    ap.add_argument("--html", default="data.js")
+    ap.add_argument("--html", help="satu file saja (kosong = semua tahun)")
     ap.add_argument("--admin-pass", help="kata sandi admin (kalau kosong, akan ditanya)")
     a = ap.parse_args()
 
     pw = a.admin_pass or getpass.getpass("Kata sandi admin: ")
+    files = [a.html] if a.html else [v["file"] for v in tahun.baca()["tahun"].values()]
+    gagal_file = []
+    for f in files:
+        print(f"== {f} ==")
+        try:
+            satu(a, pw, f)
+        except SystemExit as e:
+            print(e)
+            gagal_file.append(f)
+    if gagal_file:
+        sys.exit("PIN BELUM diganti di: " + ", ".join(gagal_file))
+
+
+def satu(a, pw, berkas):
+    a.html = berkas
 
     src = open(a.html, encoding="utf-8").read()
     m = re.search(r"^const DB=(\{.*\});$", src, re.M)
