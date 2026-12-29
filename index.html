@@ -145,7 +145,11 @@ table.lx tr td:nth-child(n+3):nth-child(odd){border-left:1px solid var(--line)}t
 .ttd.t5{flex-wrap:wrap;gap:6px 0}.ttd.t5 .tt0{flex:0 0 100%;text-align:right;margin-bottom:6px}.ttd.t5>div:not(.tt0){flex:1 1 18%}
 @media print{.w{max-width:none!important;margin:0!important;padding:25mm 11mm 11mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}table.lx{min-width:0!important;width:100%!important}table.lx td,table.lx th{font-size:7px!important;padding:2px 2.5px!important}table.lx td.nm+td.nm{min-width:0!important}.ttd.t5{margin-top:14px;font-size:10px}}
 .pbar{display:flex;gap:6px;margin:10px 0 0}.pbar .chip{font-family:inherit}
-.cbar{padding:6px 4px 0}.cbar button{display:block;width:100%;padding:10px;border:0;border-radius:10px;background:var(--ac);color:var(--acf,#fff);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.cbar{display:flex;justify-content:center;padding:0 6px 12px}
+#tb .cbar button{display:inline-flex;align-items:center;gap:14px;padding:4px 4px 4px 20px;border-radius:999px;border:1px solid #8e1f1f;background:linear-gradient(180deg,#f4caca 0%,#e37d7d 6%,#da4f4f 24%,#d33232 52%,#bf2a2a 70%,#aa2525 84%,#831d1d 100%);box-shadow:inset 0 1px 0 #ffffffaa,0 4px 0 #6c1616,0 7px 10px #0008;color:#fff;font:800 14px/1 Poppins,system-ui,sans-serif;text-shadow:0 1px 2px #5a0f0f;cursor:pointer}
+#tb .cbar button i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(#fff,#d9d9de);box-shadow:0 2px 3px #0007}
+#tb .cbar svg{width:18px;height:18px;fill:none;stroke:#aa2525;stroke-width:2.2;stroke-linejoin:round}
+#tb .cbar button:active{transform:translateY(2px);filter:brightness(1.1)}
 #tb .cbar~.lmenu.dd{max-height:min(calc(100dvh - var(--hh,71px) - 140px),520px)}.phead{display:none}
 @media print{body.p1 .pkg{display:none!important}body.p1 .win.sel1{display:block!important}
 body.p2 .mchips .chip:not(.on),body.p2 .tg .chip:not(.on){display:none!important}body.p2 .pn,body.p2 .df{display:block!important}}
@@ -610,8 +614,8 @@ return`<div class="ab">${B.map(b=>`<button class="fb ${mV===b[0]?'on':''}" data-
 function ddHTML(){const G=ddOpen==='rekap'?HGRP:ddOpen==='lap'?LMN:ddOpen==='home'?IGRP:null;if(!G)return'';const cur=ddOpen==='rekap'?homeV:ddOpen==='home'?mH:lapV;
 return`<div class="lmenu dd" role="menu">${G.map(g=>`<div class="lg1">${g[0]}</div>${g[1].map((v,n)=>`<button class="mi ${v[0]===cur?'on':''}" data-dd="${ddOpen}|${v[0]}" role="menuitem"><span class="no">${n+1}.</span><span>${v[1]}</span></button>`).join('')}`).join('')}</div>`}
 function admBar(){const B=[['m','Anggota','Tampilan Per Anggota'],['rekap','Rekap Keuangan','Rekap Keuangan'],['lap','Laporan Keuangan','Neraca dan Rugi-Laba'],['rw','Riwayat Update','Riwayat update data']];
-const cl=view==='lap'&&LAPD?'<div class="noprint cbar"><button type="button" id="cl">\u{1F5A8} Cetak Laporan</button></div>':'';
-return`${cl}<div class="ab">${B.map(b=>`<button class="fb ${view===b[0]?'on':''}" data-a="${b[0]}" aria-pressed="${view===b[0]}"${b[0]==='rekap'||b[0]==='lap'?` aria-haspopup="menu" aria-expanded="${ddOpen===b[0]}"`:''} title="${b[2]}">${b[1]}</button>`).join('')}</div>${ddHTML()}`}
+const cl=view==='lap'&&LAPD?'<div class="noprint cbar"><button type="button" id="cl">Cetak Laporan<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></i></button></div>':'';
+return`<div class="ab">${B.map(b=>`<button class="fb ${view===b[0]?'on':''}" data-a="${b[0]}" aria-pressed="${view===b[0]}"${b[0]==='rekap'||b[0]==='lap'?` aria-haspopup="menu" aria-expanded="${ddOpen===b[0]}"`:''} title="${b[2]}">${b[1]}</button>`).join('')}</div>${cl}${ddHTML()}`}
 function tog(v){const was=view;window.scrollTo(0,0);
 if(v==='rekap'||v===view){if(was==='rekap')return;view='rekap';homeV='';D=null;anim='up';draw();return}
 anim=was==='rekap'?'down':'swap';
