@@ -1,4 +1,4 @@
-const C='koperasi-v37',F=['./','index.html','data.js','tahun.js','pilih-tahun.js','info.js','cetak.js','logo-kop.png','manifest.json','icon-192.png','icon-512.png','logo-koperasi.png'];
+const C='koperasi-v38',F=['./','index.html','data.js','tahun.js','pilih-tahun.js','info.js','cetak.js','logo-kop.png','manifest.json','icon-192.png','icon-512.png','logo-koperasi.png'];
 const ok=r=>r&&(r.ok||r.type==='opaque');
 const tell=async m=>{for(const c of await self.clients.matchAll())c.postMessage(m)};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});

@@ -229,7 +229,7 @@ function nlajur(c, g, S, u, bn, y) {
       saldo.push({anggota_id: a.n, no_anggota: a.n, nama: a.nm, pokok: a.m[u][0], wajib: z.w, sukarela: z.s, khusus: z.k, sisa_pinjaman: z.p});
       for (let b = 0; b <= u; b++) {
         const [pok, wj, sim, amb, kh, ang, pb, jp, js] = a.m[b], periode = "0000-" + String(b + 1).padStart(2, "0");
-        [["pokok", b ? pok - a.m[b - 1][0] : 0], ["wajib", wj], ["sukarela_setor", sim], ["sukarela_ambil", amb], ["khusus", kh], ["angsuran", ang], ["pinjaman_baru", pb], ["jasa_pinjaman", jp + js]]
+        [["pokok", pok - (b ? a.m[b - 1][0] : a.R[0].w - a.R[0].wj > 0 ? pok : 0)], ["wajib", wj], ["sukarela_setor", sim], ["sukarela_ambil", amb], ["khusus", kh], ["angsuran", ang], ["pinjaman_baru", pb], ["jasa_pinjaman", jp + js]]
           .forEach(([jenis, jumlah]) => { if (jumlah) trx.push({anggota_id: a.n, periode, jenis, jumlah}); });
       }
     });
@@ -250,7 +250,7 @@ function nlajur(c, g, S, u, bn, y) {
       F.forEach(f => {   // saldo awal = saldo akhir di database dikurangi semua transaksi tahun itu
         const gerak = a.m[f] || Array(12).fill(0); let s = (Number(a.akhir[f]) || 0) - gerak.reduce((p, q) => p + q, 0);
         a.awal[f] = s;
-        for (let b = 0; b <= u; b++) { s += gerak[b]; if (f !== "sisa_pinjaman") a.bulan[b] += s; }
+        for (let b = 0; b <= u; b++) { s += gerak[b]; if (f !== "sisa_pinjaman" && !(f === "pokok" && !a.awal.pokok)) a.bulan[b] += s; }
         a.kini[f] = s;
       });
     });
